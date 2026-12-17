@@ -1,0 +1,6 @@
+[Unit]
+Description=Fail on purpose
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/false

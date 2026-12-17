@@ -1,0 +1,12 @@
+enable rebonogo-health.service
+enable rebonogo-stage.timer
+enable systemd-networkd.service
+enable systemd-networkd-wait-online.service
+enable systemd-resolved.service
+enable systemd-timesyncd.service
+enable systemd-sysext.service
+enable systemd-sysext-sysroot.service
+enable dbus-broker.service
+# The agent decides which versions are good; after a kexec this service would
+# act on variables left over from the last firmware boot.
+disable systemd-bless-boot.service

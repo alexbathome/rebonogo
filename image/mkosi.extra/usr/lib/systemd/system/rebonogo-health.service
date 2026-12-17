@@ -1,0 +1,12 @@
+[Unit]
+Description=Keep a healthy new rebonogo version, or return to the previous one
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+# Not oneshot: the check waits for boot to finish, and this is part of boot.
+Type=exec
+ExecStart=/usr/bin/rebonogo health
+
+[Install]
+WantedBy=multi-user.target

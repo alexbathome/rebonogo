@@ -1,0 +1,23 @@
+# kubeadm configuration for a one-node test cluster on rebonogo.
+apiVersion: kubeadm.k8s.io/v1beta4
+kind: InitConfiguration
+nodeRegistration:
+  criSocket: unix:///run/containerd/containerd.sock
+  # Workloads may run on the only node there is.
+  taints: []
+---
+apiVersion: kubeadm.k8s.io/v1beta4
+kind: ClusterConfiguration
+kubernetesVersion: v1.37.3
+networking:
+  podSubnet: 10.85.0.0/16
+controllerManager:
+  extraArgs:
+  # The default is below /usr, which is read-only.
+  - name: flex-volume-plugin-dir
+    value: /var/lib/kubelet/volumeplugins
+---
+apiVersion: kubelet.config.k8s.io/v1beta1
+kind: KubeletConfiguration
+cgroupDriver: systemd
+volumePluginDir: /var/lib/kubelet/volumeplugins

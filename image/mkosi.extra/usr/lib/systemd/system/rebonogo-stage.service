@@ -1,0 +1,8 @@
+[Unit]
+Description=Download the newest rebonogo version to the idle slot
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/rebonogo stage

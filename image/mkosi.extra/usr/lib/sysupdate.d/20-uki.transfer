@@ -1,0 +1,20 @@
+# Last, so that a UKI only appears once its /usr is complete.
+[Transfer]
+ProtectVersion=%A
+
+[Source]
+Type=url-file
+Path=@UPDATE_URL@/os/
+MatchPattern=rebonogo_@v_%a.efi
+
+[Target]
+Type=regular-file
+Path=/EFI/Linux
+PathRelativeTo=boot
+MatchPattern=rebonogo_@v_%a+@l-@d.efi \
+             rebonogo_@v_%a+@l.efi \
+             rebonogo_@v_%a.efi
+Mode=0600
+TriesLeft=3
+TriesDone=0
+InstancesMax=2

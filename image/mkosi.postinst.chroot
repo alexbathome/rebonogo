@@ -1,0 +1,22 @@
+#!/bin/bash
+set -euo pipefail
+
+# Extensions match on ID and SYSEXT_LEVEL, so they keep working when the Fedora
+# release underneath changes. Raise the level when that stops being true.
+sed -i -E \
+    -e 's/^ID=.*/ID=rebonogo/' \
+    -e 's/^NAME=.*/NAME="rebonogo"/' \
+    -e "s/^PRETTY_NAME=.*/PRETTY_NAME=\"rebonogo ${IMAGE_VERSION:-}\"/" \
+    -e '/^(ID_LIKE|SYSEXT_LEVEL|DEFAULT_HOSTNAME|CPE_NAME|VARIANT|VARIANT_ID|.*_URL|REDHAT_.*)=/d' \
+    /usr/lib/os-release
+printf 'ID_LIKE=fedora\nSYSEXT_LEVEL=1\nDEFAULT_HOSTNAME=rebonogo\n' >>/usr/lib/os-release
+
+ln -sf /dev/null /usr/lib/systemd/system/systemd-bless-boot.service
+# Rewrites PAM files in place, which a read-only /usr does not allow.
+ln -sf /dev/null /usr/lib/systemd/system/authselect-apply-changes.service
+
+# Only /usr ships, and PAM looks in /usr/lib/pam.d too.
+if [ -d /etc/pam.d ]; then
+    cp -a /etc/pam.d/. /usr/lib/pam.d/
+    rm -rf /etc/pam.d
+fi

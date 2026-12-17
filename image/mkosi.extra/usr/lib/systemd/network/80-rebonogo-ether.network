@@ -1,0 +1,7 @@
+# Physical (and emulated) NICs only: container interfaces have a Kind.
+[Match]
+Type=ether
+Kind=!*
+
+[Network]
+DHCP=yes

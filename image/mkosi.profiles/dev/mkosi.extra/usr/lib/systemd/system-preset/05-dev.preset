@@ -1,0 +1,2 @@
+disable rebonogo-stage.timer
+enable sshd.service

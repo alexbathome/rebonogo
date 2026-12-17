@@ -1,0 +1,11 @@
+[Unit]
+Description=Look for rebonogo updates
+
+[Timer]
+# Late enough that a failing download cannot spoil the health check at boot.
+OnBootSec=15min
+OnUnitActiveSec=6h
+RandomizedDelaySec=1h
+
+[Install]
+WantedBy=timers.target

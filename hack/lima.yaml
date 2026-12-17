@@ -1,0 +1,36 @@
+# Fedora builder for rebonogo images. mkosi needs Linux; QEMU testing happens on
+# the host. Created and started by `make builder`.
+minimumLimaVersion: 2.0.0
+images:
+- location: "https://download.fedoraproject.org/pub/fedora/linux/releases/45/Cloud/aarch64/images/Fedora-Cloud-Base-Generic-45-1.4.aarch64.qcow2"
+  arch: aarch64
+  digest: "sha256:1632acc8bc14d45b6c9596a0acc71b070d3748d1abdcf1a519be5c983bb0286c"
+- location: "https://download.fedoraproject.org/pub/fedora/linux/releases/45/Cloud/x86_64/images/Fedora-Cloud-Base-Generic-45-1.4.x86_64.qcow2"
+  arch: x86_64
+  digest: "sha256:50bdc5e70f6a24f540932d15411c1c6ae9fcfa40fb990d876d83c5cc823b2ad0"
+cpus: 4
+memory: 6GiB
+disk: 60GiB
+mounts:
+# The path is filled in by the Makefile: the repo, mounted at the same path.
+- location: "{{.Param.repo}}"
+  writable: true
+param:
+  repo: /nonexistent
+containerd:
+  system: false
+  user: false
+provision:
+- mode: system
+  script: |
+    #!/bin/bash
+    set -eux
+    command -v mkosi >/dev/null && exit 0
+    dnf -y install --setopt=install_weak_deps=False \
+      mkosi systemd-ukify systemd-boot-unsigned systemd-repart systemd-container \
+      erofs-utils dosfstools mtools e2fsprogs cryptsetup zstd tar jq curl python3-pefile attr distribution-gpg-keys
+probes:
+- description: mkosi installed
+  script: |
+    #!/bin/bash
+    timeout 600 bash -c 'until command -v mkosi; do sleep 3; done'

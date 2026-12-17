@@ -1,0 +1,13 @@
+# Installed on demand by `rebonogo extension kubernetes`. systemd-sysext picks
+# the newest version in the .v directory.
+[Source]
+Type=url-file
+Path=@UPDATE_URL@/kubernetes/
+MatchPattern=kubernetes_@v_%a.raw
+
+[Target]
+Type=regular-file
+Path=/var/lib/extensions/kubernetes.raw.v
+MatchPattern=kubernetes_@v_%a.raw
+Mode=0644
+InstancesMax=2

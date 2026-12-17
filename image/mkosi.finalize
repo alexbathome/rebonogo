@@ -1,0 +1,9 @@
+#!/bin/bash
+set -euo pipefail
+
+: "${UPDATE_URL:?set UPDATE_URL}"
+sed -i "s|@UPDATE_URL@|$UPDATE_URL|" "$BUILDROOT"/usr/lib/sysupdate*.d/*.transfer
+
+# Keep the packaged /etc where tmpfiles.d/etc.conf links to it.
+mkdir -p "$BUILDROOT/usr/share/factory"
+cp --archive --no-target-directory --update=none "$BUILDROOT/etc" "$BUILDROOT/usr/share/factory/etc"
